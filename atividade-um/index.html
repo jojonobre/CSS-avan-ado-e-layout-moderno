@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Página</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <header class="topbar" role="banner">
+  <div class="brand">Minha Página</div>
+  <button id="menu-toggle" class="btn small ghost menu-toggle" aria-label="Abrir menu">☰</button>
+  <nav class="menu" aria-label="principal">
+    <a href="#">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#serviços">Serviços</a>
+    <a href="#contato">Contato</a>
+    <a href="https://developer.mozilla.org/" target="_blank">Externo</a>
+  </nav>
+  <button id="theme-toggle" class="btn small ghost">🌙</button>
+</header>
+
+
+
+  <main id="principal" class="container">
+    <!-- Linha 1 -->
+    <section class="card hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <h1 id="hero-title">Bem-vindo(a)!</h1>
+        <p class="introducao">Esta é uma atividade de CSS avançado com layout moderno.</p>
+        <div class="actions">
+          <a class="btn primary" href="#comecar">Começar</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card destaque sticky-note" aria-labelledby="destaque-title">
+      <h2 id="destaque-title">Dica Rápida</h2>
+      <p>Use <code>box-sizing: border-box</code> para facilitar o cálculo de larguras.</p>
+      <a class="link" href="#voltar-ao-topo">Voltar ao topo</a>
+    </aside>
+
+    <!-- Linha 2 -->
+    <section id="sobre" class="card" aria-labelledby="sobre-title">
+      <h2 id="sobre-title">Sobre</h2>
+      <p>Nesta página você praticará seletores avançados, pseudo-classes, pseudo-elementos,
+        transições, box model, positioning e layout com Flexbox e CSS Grid.</p>
+      <ul class="checklist">
+        <li><span aria-hidden="true">✔</span> Seletores combinados e de atributo</li>
+        <li><span aria-hidden="true">✔</span> Pseudo-classes <em>(:hover, :focus, :first-child)</em></li>
+        <li><span aria-hidden="true">✔</span> Pseudo-elementos (::before, ::after)</li>
+        <li><span aria-hidden="true">✔</span> Transições e efeitos</li>
+        <li><span aria-hidden="true">✔</span> Responsividade com <code>@media</code></li>
+      </ul>
+    </section>
+
+    <aside class="card links" aria-labelledby="links-title">
+      <h2 id="links-title">Links Úteis</h2>
+      <ul>
+        <li><a href="#">MDN CSS</a></li>
+        <li><a href="#">CSS-Tricks</a></li>
+        <li><a href="#">web.dev CSS</a></li>
+      </ul>
+    </aside>
+
+    <!-- Linha 3 -->
+    <section id="servicos" class="card wide" aria-labelledby="servicos-title">
+      <h2 id="servicos-title">Serviços</h2>
+      <div class="services__grid">
+        <article class="mini-card service">
+          <h3>Layout Responsivo</h3>
+          <p>Monte páginas que se adaptam a qualquer tela.</p>
+          <a class="btn small" href="#saiba-mais">Saiba mais</a>
+        </article>
+        <article class="mini-card service">
+          <h3>Componentes Reutilizáveis</h3>
+          <p>Crie cartões, botões de barra e navegação escaláveis.</p>
+          <a class="btn small" href="#saiba-mais">Saiba mais</a>
+        </article>
+        <article class="mini-card service">
+          <h3>Acessibilidade</h3>
+          <p>Aprenda boas práticas para tornar sua UI inclusiva.</p>
+          <a class="btn small" href="#saiba-mais">Saiba mais</a>
+        </article>
+      </div>
+    </section>
+
+    <aside class="card info" id="contato" aria-labelledby="contato-title">
+      <h2 id="contato-title">Contato</h2>
+      <p>Dúvidas, sugestões ou feedbacks?</p>
+      <a class="btn full" href="mailto:contato@example.com">Enviar e-mail</a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p> © 2025 <span id="year"></span> - Todos os direitos reservados.</p>
+  </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  //tema 
+  const btnToggle = document.getElementById("theme-toggle");
+  btnToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+    const isLight = document.body.classList.contains("light-theme");
+    btnToggle.textContent = isLight ? "🌞" : "🌙";
+  });
+
+  //menu hambúrguer
+  const menuBtn = document.getElementById("menu-toggle");
+  const menu = document.querySelector(".menu");
+  menuBtn.addEventListener("click", () => {
+    menu.classList.toggle("open");
+  });
+</script>
+
+
+</body>
+</html>
